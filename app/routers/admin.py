@@ -1,7 +1,8 @@
 from typing import Optional, List, Dict, Any
 from datetime import datetime, timedelta
+import secrets
 
-from fastapi import APIRouter, Depends, Query, Request, HTTPException
+from fastapi import APIRouter, Depends, Query, Request, HTTPException, status as http_status
 from pydantic import BaseModel, Field
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select, func
@@ -10,6 +11,8 @@ from app.database.sql import (
     async_session,
     get_entity_by_id,
     update_entity,
+    delete_entity,
+    create_entity,
     execute_query
 )
 from app.database.modal import (
@@ -18,7 +21,8 @@ from app.database.modal import (
     UserRole,
     OrderStatus,
     WorkerApplication,
-    PaymentTransaction
+    PaymentTransaction,
+    InvitationCode
 )
 from app.middlewares.verification import require_role
 
@@ -677,6 +681,7 @@ async def list_worker_applications(
             user = await get_entity_by_id(db, PlatformAccount, app.user_id)
             user_info = None
             if user:
+                # 敏感信息脱敏处理
                 user_info = {
                     "id": user.id,
                     "username": user.username,
@@ -711,7 +716,7 @@ async def list_worker_applications(
         raise HTTPException(status_code=500, detail=f"获取打手申请列表失败: {str(e)}")
 
 @router.post("/worker/apply/review")
-@require_role(UserRole.ADMIN)
+@require_role(UserRole.SUPER_ADMIN)
 async def review_worker_application(
     request: Request,
     data: ReviewWorkerApplicationRequest,
@@ -856,7 +861,7 @@ async def list_workers(
 # 数据统计与分析模块
 # =============================================================================
 @router.get("/dashboard/stats")
-@require_role(UserRole.ADMIN)
+@require_role(UserRole.SUPER_ADMIN)
 async def get_dashboard_stats(
     request: Request,
     period: str = Query("7d", description="统计周期: 1d, 7d, 30d, 90d"),
@@ -945,3 +950,394 @@ async def get_dashboard_stats(
     except Exception as e:
         logger.error(f"获取仪表盘统计数据时发生错误: {str(e)}")
         raise HTTPException(status_code=500, detail=f"获取仪表盘统计数据失败: {str(e)}")
+
+# =============================================================================
+# 邀请码管理模块
+# =============================================================================
+class GenerateInvitationCodeRequest(BaseModel):
+    max_usage: Optional[int] = Field(default=10, ge=1, description="邀请码最大使用次数")
+    expire_days: Optional[int] = Field(default=7, ge=1, description="邀请码有效期（天）")
+    role: str = Field(..., description="当前用户角色")
+    created_by: int = Field(..., description="当前用户ID")
+
+@router.get("/invitation-codes/list")
+@require_role(UserRole.ADMIN)
+async def list_invitation_codes(
+    request: Request,
+    page: int = Query(1, description="页码", ge=1),
+    page_size: int = Query(100, description="每页数量", ge=1, le=100),
+    status: Optional[str] = Query(None, description="邀请码状态过滤: active, inactive, used, expired"),
+    code: Optional[str] = Query(None, description="邀请码搜索"),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    获取邀请码列表（管理员）
+    支持分页、状态过滤和邀请码搜索
+    """
+    try:
+        logger.info(f"管理员请求邀请码列表，页码: {page}，每页数量: {page_size}")
+        
+        # 构建查询语句
+        stmt = select(InvitationCode)
+        
+        # 添加过滤条件
+        if status:
+            stmt = stmt.where(InvitationCode.status == status)
+            logger.info(f"添加邀请码状态过滤: {status}")
+        if code:
+            stmt = stmt.where(InvitationCode.code.contains(code))
+            logger.info(f"添加邀请码搜索: {code}")
+        
+        # 排序（按创建时间降序）
+        stmt = stmt.order_by(InvitationCode.created_at.desc())
+        
+        # 分页
+        offset = (page - 1) * page_size
+        stmt = stmt.offset(offset).limit(page_size)
+        
+        # 执行查询
+        result = await db.execute(stmt)
+        invitation_codes = result.scalars().all()
+        
+        # 查询总条数
+        count_stmt = select(func.count()).select_from(InvitationCode)
+        if status: count_stmt = count_stmt.where(InvitationCode.status == status)
+        if code: count_stmt = count_stmt.where(InvitationCode.code.contains(code))
+        count_result = await db.execute(count_stmt)
+        total = count_result.scalar_one()
+        
+        # 格式化返回结果
+        codes_list = []
+        for code in invitation_codes:
+            code_info = {
+                "id": code.id,
+                "code": code.code,
+                "created_by": code.created_by,
+                "status": code.status,
+                "usage_count": code.usage_count,
+                "max_usage": code.max_usage,
+                "expires_at": code.expires_at.isoformat() if code.expires_at else None,
+                "created_at": code.created_at.isoformat(),
+                "updated_at": code.updated_at.isoformat()
+            }
+            codes_list.append(code_info)
+        
+        logger.info(f"成功获取邀请码列表，共 {total} 条记录")
+        return {
+            "invitation_codes": codes_list,
+            "total": total,
+            "page": page,
+            "page_size": page_size,
+            "total_pages": (total + page_size - 1) // page_size
+        }
+        
+    except Exception as e:
+        logger.error(f"获取邀请码列表时发生错误: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"获取邀请码列表失败: {str(e)}")
+
+@router.post("/generate-invitation-code")
+@require_role(UserRole.SUPER_ADMIN)
+async def generate_invitation_code(
+    request: Request,
+    data: GenerateInvitationCodeRequest,
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    生成邀请码接口（超级管理员权限）
+    根据前端传递的参数生成唯一的邀请码，包含使用次数限制和有效期
+    """
+    try:
+        # 1. 验证管理员身份
+        admin_id = getattr(request.state, "user_id", None)
+        if not admin_id:
+            logger.warning("生成邀请码失败：无法获取管理员ID")
+            raise HTTPException(
+                status_code=http_status.HTTP_401_UNAUTHORIZED,
+                detail="无法验证管理员身份"
+            )
+        
+        # 2. 验证管理员账号存在性
+        admin = await get_entity_by_id(db, PlatformAccount, admin_id)
+        if not admin:
+            logger.warning(f"生成邀请码失败：管理员账号不存在，ID: {admin_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_401_UNAUTHORIZED,
+                detail="管理员账号不存在"
+            )
+        
+        # 3. 记录请求信息
+        logger.info(f"收到生成邀请码请求 - 管理员ID: {admin_id}, 角色: {admin.role}, 使用次数: {data.max_usage}, 有效期: {data.expire_days}天")
+        
+        # 4. 生成唯一邀请码
+        code = None
+        max_attempts = 5  # 设置最大尝试次数以避免无限循环
+        for _ in range(max_attempts):
+            temp_code = secrets.token_urlsafe(12)[:16].replace('-', '').replace('_', '')
+            # 检查邀请码是否已存在
+            existing = await db.execute(select(InvitationCode).where(InvitationCode.code == temp_code))
+            if not existing.scalar_one_or_none():
+                code = temp_code
+                break
+        
+        if not code:
+            logger.error(f"生成邀请码失败：无法生成唯一邀请码，尝试次数: {max_attempts}")
+            raise HTTPException(
+                status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="生成邀请码失败，请稍后重试"
+            )
+        
+        # 5. 计算过期时间
+        expires_at = datetime.now() + timedelta(days=data.expire_days)
+        
+        # 6. 创建邀请码实体
+        invitation_code = InvitationCode(
+            code=code,
+            created_by=admin_id,
+            max_usage=data.max_usage,
+            expires_at=expires_at,
+            status="active"
+        )
+        
+        # 7. 保存到数据库
+        await create_entity(db, invitation_code)
+        
+        # 8. 记录成功日志并返回结果
+        logger.info(f"邀请码生成成功 - 码值: {code}, 创建者ID: {admin_id}, 过期时间: {expires_at}")
+        
+        return {
+            "msg": "邀请码生成成功",
+            "code": code,
+            "created_by": admin_id,
+            "max_usage": data.max_usage,
+            "expires_at": expires_at.isoformat()
+        }
+        
+    except HTTPException as e:
+        # 业务异常直接抛出
+        raise
+    except Exception as e:
+        # 捕获并记录其他异常
+        logger.error(f"生成邀请码过程中发生错误: {str(e)}")
+        raise HTTPException(
+            status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="生成邀请码过程中发生错误"
+        )
+
+@router.delete("/invitation-codes/{code_id}/delete")
+@require_role(UserRole.SUPER_ADMIN)
+async def delete_invitation_code(
+    request: Request,
+    code_id: int = Path(..., description="邀请码ID", ge=1),
+    role: str = Query(..., description="当前用户角色"),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    删除邀请码（超级管理员）
+    修复事务冲突问题
+    """
+    try:
+        logger.info(f"删除邀请码请求，ID: {code_id}, 操作角色: {role}")
+        
+        # 查找邀请码
+        invitation_code = await get_entity_by_id(db, InvitationCode, code_id)
+        if not invitation_code:
+            logger.warning(f"邀请码不存在，ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_404_NOT_FOUND,
+                detail="邀请码不存在"
+            )
+        
+        # 检查邀请码是否已被使用
+        if invitation_code.usage_count > 0:
+            logger.warning(f"尝试删除已使用的邀请码，ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_400_BAD_REQUEST,
+                detail="已使用的邀请码不允许删除，建议禁用"
+            )
+        
+        # 关键修复：删除手动开启事务的代码，使用会话默认事务
+        # 直接执行删除操作（不再需要 await db.begin()）
+        delete_success = await delete_entity(db, InvitationCode, id=code_id)
+        
+        if not delete_success:
+            logger.warning(f"删除邀请码失败，未找到ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_404_NOT_FOUND,
+                detail="邀请码不存在"
+            )
+        
+        # 提交事务（如果会话工具需要显式提交）
+        await db.commit()
+        
+        logger.info(f"邀请码删除成功，ID: {code_id}")
+        return {
+            "msg": "邀请码删除成功",
+            "code_id": code_id
+        }
+        
+    except HTTPException as e:
+        # 发生业务异常时回滚
+        await db.rollback()
+        raise
+    except Exception as e:
+        # 发生未知错误时回滚
+        await db.rollback()
+        logger.error(f"删除邀请码过程中发生错误: {str(e)}")
+        raise HTTPException(status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR, detail="删除邀请码过程中发生错误")
+
+
+# 请求模型定义
+class UpdateInvitationCodeStatusRequest(BaseModel):
+    status: str = Field(..., description="邀请码状态", pattern="^(active|inactive)$")
+
+@router.post("/invitation-codes/{code_id}/status")
+@require_role(UserRole.SUPER_ADMIN)
+async def update_invitation_code_status(
+    request: Request,
+    code_id: int = Path(..., description="邀请码ID"),
+    status_request: UpdateInvitationCodeStatusRequest = Body(...),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    更新邀请码状态（超级管理员）
+    根据前端传递的status参数，将邀请码状态设置为'active'（启用）或'inactive'（禁用）
+    """
+    try:
+        new_status = status_request.status
+        logger.info(f"更新邀请码状态请求，ID: {code_id}，目标状态: {new_status}")
+        
+        # 查找邀请码
+        invitation_code = await get_entity_by_id(db, InvitationCode, code_id)
+        if not invitation_code:
+            logger.warning(f"邀请码不存在，ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_404_NOT_FOUND,
+                detail="邀请码不存在"
+            )
+        
+        # 检查邀请码是否已经是目标状态
+        if invitation_code.status == new_status:
+            logger.warning(f"邀请码已处于目标状态，ID: {code_id}，当前状态: {invitation_code.status}")
+            action_text = "启用" if new_status == "active" else "禁用"
+            return {
+                "msg": f"邀请码已{invitation_code.status}，无需{action_text}",
+                "code_id": code_id,
+                "current_status": invitation_code.status
+            }
+        
+        # 执行状态更新操作
+        updated = await update_entity(
+            db, 
+            InvitationCode, 
+            code_id, 
+            status=new_status,
+            updated_at=datetime.now()
+        )
+        
+        if not updated:
+            logger.warning(f"更新邀请码状态失败，未找到ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_404_NOT_FOUND,
+                detail="邀请码不存在"
+            )
+        
+        # 获取更新后的邀请码信息
+        updated_invitation_code = await get_entity_by_id(db, InvitationCode, code_id)
+        
+        action_text = "启用" if new_status == "active" else "禁用"
+        logger.info(f"邀请码{action_text}成功，ID: {code_id}")
+        return {
+            "msg": f"邀请码{action_text}成功",
+            "code_id": code_id,
+            "new_status": updated_invitation_code.status
+        }
+        
+    except HTTPException as e:
+        await db.rollback()
+        raise
+    except Exception as e:
+        await db.rollback()
+        logger.error(f"更新邀请码状态过程中发生错误: {str(e)}")
+        raise HTTPException(status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR, detail="更新邀请码状态过程中发生错误")
+
+@router.post("/invitation-codes/{code_id}/enable")
+@require_role(UserRole.SUPER_ADMIN)
+async def enable_invitation_code(
+    request: Request,
+    code_id: int = Path(..., description="邀请码ID"),
+    db: AsyncSession = Depends(get_db)
+):
+    """
+    启用邀请码（超级管理员）
+    将邀请码状态重新设置为'active'，使其可以再次被使用
+    """
+    try:
+        logger.info(f"启用邀请码请求，ID: {code_id}")
+        
+        # 查找邀请码
+        invitation_code = await get_entity_by_id(db, InvitationCode, code_id)
+        if not invitation_code:
+            logger.warning(f"邀请码不存在，ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_404_NOT_FOUND,
+                detail="邀请码不存在"
+            )
+        
+        # 检查邀请码是否已过期
+        if invitation_code.expires_at and invitation_code.expires_at < datetime.now():
+            logger.warning(f"尝试启用已过期的邀请码，ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_400_BAD_REQUEST,
+                detail="已过期的邀请码无法启用"
+            )
+        
+        # 检查邀请码是否已达最大使用次数
+        if invitation_code.usage_count >= invitation_code.max_usage:
+            logger.warning(f"尝试启用已达最大使用次数的邀请码，ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_400_BAD_REQUEST,
+                detail="已达最大使用次数的邀请码无法启用"
+            )
+        
+        # 检查邀请码状态
+        if invitation_code.status == "active":
+            logger.warning(f"邀请码已处于激活状态，ID: {code_id}")
+            return {
+                "msg": "邀请码已处于激活状态，无需启用",
+                "code_id": code_id,
+                "current_status": invitation_code.status
+            }
+        
+        # 执行启用操作
+        updated = await update_entity(
+            db, 
+            InvitationCode, 
+            code_id, 
+            status="active",
+            updated_at=datetime.now()
+        )
+        
+        if not updated:
+            logger.warning(f"更新邀请码状态失败，未找到ID: {code_id}")
+            raise HTTPException(
+                status_code=http_status.HTTP_404_NOT_FOUND,
+                detail="邀请码不存在"
+            )
+        
+        # 获取更新后的邀请码信息
+        updated_invitation_code = await get_entity_by_id(db, InvitationCode, code_id)
+        
+        logger.info(f"邀请码启用成功，ID: {code_id}")
+        return {
+            "msg": "邀请码启用成功",
+            "code_id": code_id,
+            "new_status": updated_invitation_code.status
+        }
+        
+    except HTTPException as e:
+        await db.rollback()
+        raise
+    except Exception as e:
+        await db.rollback()
+        logger.error(f"启用邀请码过程中发生错误: {str(e)}")
+        raise HTTPException(status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR, detail="启用邀请码过程中发生错误")

@@ -1,61 +1,248 @@
-# Game Club 后端 API 服务器
+# 🎮 Game Club 游戏服务平台后端服务
+
+<div align="center">
+  <img src="https://via.placeholder.com/150" alt="Game Club Logo" width="100" height="100">
+  <p align="center" style="margin-top: 10px;">
+    <strong>专业连接游戏玩家与服务提供者的一站式解决方案</strong>
+  </p>
+  <div align="center" style="margin-top: 10px;">
+    <a href="#项目简介"><img src="https://img.shields.io/badge/项目简介-了解更多-blue"></a>
+    <a href="#功能特性"><img src="https://img.shields.io/badge/功能特性-查看详情-green"></a>
+    <a href="#技术栈"><img src="https://img.shields.io/badge/技术栈-探索架构-purple"></a>
+    <a href="#快速开始"><img src="https://img.shields.io/badge/快速开始-立即部署-orange"></a>
+  </div>
+</div>
 
 ## 1. 项目简介
 
-Game Club 是一个专业的游戏服务平台，致力于连接游戏玩家与服务提供者，提供代练（代肝）、陪玩和游戏护航等全方位游戏服务解决方案。本项目是该平台的核心后端 API 服务器，采用现代化的技术栈构建，为前端应用提供稳定、高效、安全的接口服务。
+<div style="background-color: #f5f5f5; padding: 20px; border-radius: 10px; margin: 20px 0;">
+  <p style="font-size: 16px;">Game Club 是一个专业的游戏服务平台，致力于连接游戏玩家与服务提供者，提供代练（代肝）、陪玩和游戏护航等全方位游戏服务解决方案。本项目是该平台的核心后端 API 服务器，采用现代化的技术栈构建，为前端应用提供稳定、高效、安全的接口服务。</p>
+</div>
 
 ### 平台价值主张
-- **高效匹配**: 精准连接有服务需求的玩家和具备专业技能的服务提供者
-- **安全保障**: 多重安全机制确保交易过程和账户信息安全
-- **便捷管理**: 完整的订单流程和用户管理系统，简化平台运营
-- **可扩展性**: 模块化架构设计，便于功能扩展和维护
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin: 20px 0;">
+  <div style="background-color: #e3f2fd; padding: 15px; border-radius: 8px; border-left: 4px solid #1976d2;">
+    <div style="font-size: 24px; margin-bottom: 10px;">⚡</div>
+    <h4>高效匹配</h4>
+    <p>精准连接有服务需求的玩家和具备专业技能的服务提供者，实现快速对接。</p>
+  </div>
+  <div style="background-color: #e8f5e9; padding: 15px; border-radius: 8px; border-left: 4px solid #388e3c;">
+    <div style="font-size: 24px; margin-bottom: 10px;">🛡️</div>
+    <h4>安全保障</h4>
+    <p>多重安全机制确保交易过程和账户信息安全，让用户交易无后顾之忧。</p>
+  </div>
+  <div style="background-color: #fff3e0; padding: 15px; border-radius: 8px; border-left: 4px solid #f57c00;">
+    <div style="font-size: 24px; margin-bottom: 10px;">📱</div>
+    <h4>便捷管理</h4>
+    <p>完整的订单流程和用户管理系统，简化平台运营，提升用户体验。</p>
+  </div>
+  <div style="background-color: #f3e5f5; padding: 15px; border-radius: 8px; border-left: 4px solid #7b1fa2;">
+    <div style="font-size: 24px; margin-bottom: 10px;">🔄</div>
+    <h4>可扩展性</h4>
+    <p>模块化架构设计，便于功能扩展和维护，快速响应业务需求变化。</p>
+  </div>
+</div>
 
 ### 目标用户
-- 游戏玩家：寻求游戏代练、陪玩或护航服务的用户
-- 游戏服务提供者（打手）：具备专业游戏技能，希望通过平台接单的用户
-- 平台管理员：负责平台运营、用户管理和数据分析的管理人员
+
+<div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 20px 0;">
+  <div style="flex: 1; min-width: 250px; background-color: #e3f2fd; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <div style="font-size: 24px; margin-bottom: 10px;">🎯</div>
+    <h4>游戏玩家</h4>
+    <p>寻求游戏代练、陪玩或护航服务的用户，希望提升游戏体验但缺乏时间或技能。</p>
+  </div>
+  <div style="flex: 1; min-width: 250px; background-color: #e8f5e9; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <div style="font-size: 24px; margin-bottom: 10px;">🎮</div>
+    <h4>游戏服务提供者（打手）</h4>
+    <p>具备专业游戏技能，希望通过平台接单，将游戏特长转化为收益的用户。</p>
+  </div>
+  <div style="flex: 1; min-width: 250px; background-color: #fff3e0; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    <div style="font-size: 24px; margin-bottom: 10px;">👨‍💼</div>
+    <h4>平台管理员</h4>
+    <p>负责平台运营、用户管理和数据分析的管理人员，确保平台正常有序运行。</p>
+  </div>
+</div>
 
 ## 2. 功能特性
 
 ### 🏠 平台核心功能
-- **用户认证系统**: 实现邮箱注册、密码登录、JWT令牌认证、邮箱验证、密码重置等完整认证流程，支持多级用户角色管理
-- **游戏账户管理**: 支持多种游戏平台（Steam、QQ、WeChat等）的账户绑定、信息查询、更新和解绑功能
-- **订单系统**: 提供订单创建、状态追踪、支付集成、取消退款等全生命周期管理，支持多种订单类型（代练、物品收集、成就解锁等）
-- **打手服务**: 完整的打手申请流程、资格审核、订单接单、进度更新和结算管理
-- **管理后台**: 全面的用户管理、订单监控、数据统计和系统配置功能
-- **邮件服务**: 自动化的邮箱验证、密码重置、订单通知等邮件发送功能
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 20px 0;">
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #fafafa; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">👤</div>
+    <h4>用户认证系统</h4>
+    <p>实现邮箱注册、密码登录、JWT令牌认证、邮箱验证、密码重置等完整认证流程，支持多级用户角色管理。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #fafafa; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">🎮</div>
+    <h4>游戏账户管理</h4>
+    <p>支持多种游戏平台（Steam、QQ、WeChat等）的账户绑定、信息查询、更新和解绑功能。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #fafafa; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">📋</div>
+    <h4>订单系统</h4>
+    <p>提供订单创建、状态追踪、支付集成、取消退款等全生命周期管理，支持多种订单类型。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #fafafa; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">🛠️</div>
+    <h4>打手服务</h4>
+    <p>完整的打手申请流程、资格审核、订单接单、进度更新和结算管理。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #fafafa; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">⚙️</div>
+    <h4>管理后台</h4>
+    <p>全面的用户管理、订单监控、数据统计和系统配置功能。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #fafafa; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">📧</div>
+    <h4>邮件服务</h4>
+    <p>自动化的邮箱验证、密码重置、订单通知等邮件发送功能。</p>
+  </div>
+</div>
 
 ### 🛡️ 安全特性
-- **JWT身份验证与授权**: 使用行业标准的JSON Web Token实现安全的用户认证和权限控制
-- **密码加密存储**: 采用bcrypt算法对用户密码进行加盐哈希处理，确保密码安全
-- **权限访问控制**: 基于角色的访问控制(RBAC)机制，精细控制API访问权限
-- **输入验证与过滤**: 全面的请求参数验证和输入过滤，防止SQL注入和XSS攻击
-- **操作日志记录**: 关键操作和异常情况的详细日志记录，便于安全审计和问题排查
+
+<div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+  <ul style="list-style-type: none; padding-left: 0;">
+    <li style="margin-bottom: 10px;"><span style="font-size: 18px;">🔐</span> <strong>JWT身份验证与授权</strong>：支持基于JSON Web Token的用户认证和权限控制（当前为演示版本）</li>
+    <li style="margin-bottom: 10px;"><span style="font-size: 18px;">🔑</span> <strong>密码加密存储</strong>：实现密码复杂度验证和安全存储机制（当前为演示版本）</li>
+    <li style="margin-bottom: 10px;"><span style="font-size: 18px;">👁️</span> <strong>权限访问控制</strong>：基于角色的访问控制(RBAC)机制，精细控制API访问权限</li>
+    <li style="margin-bottom: 10px;"><span style="font-size: 18px;">🛡️</span> <strong>输入验证与过滤</strong>：全面的请求参数验证和输入过滤，防止SQL注入和XSS攻击</li>
+    <li style="margin-bottom: 10px;"><span style="font-size: 18px;">📝</span> <strong>操作日志记录</strong>：关键操作和异常情况的详细日志记录，便于安全审计和问题排查</li>
+  </ul>
+</div>
 
 ### 📊 系统管理
-- **数据统计与分析**: 提供用户增长、订单量、收入等关键业务指标的统计分析
-- **操作日志记录**: 详细记录系统操作、异常情况和安全事件，支持日志查询和分析
-- **异常处理与恢复**: 完善的异常捕获和处理机制，确保系统稳定性和可靠性
-- **配置管理**: 支持通过环境变量和配置文件进行系统参数配置，便于不同环境部署
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 20px 0;">
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #e3f2fd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">📈</div>
+    <h4>数据统计与分析</h4>
+    <p>提供用户增长、订单量、收入等关键业务指标的统计分析，辅助运营决策。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #e3f2fd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">📋</div>
+    <h4>操作日志记录</h4>
+    <p>详细记录系统操作、异常情况和安全事件，支持日志查询和分析，便于审计。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #e3f2fd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">🔧</div>
+    <h4>异常处理与恢复</h4>
+    <p>完善的异常捕获和处理机制，确保系统稳定性和可靠性，快速恢复服务。</p>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #e3f2fd; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <div style="font-size: 24px; margin-bottom: 10px;">⚙️</div>
+    <h4>配置管理</h4>
+    <p>支持通过环境变量和配置文件进行系统参数配置，便于不同环境部署和管理。</p>
+  </div>
+</div>
 
 ## 3. 技术栈
 
-| 类别 | 技术/框架 | 版本 | 用途 |
-|------|----------|------|------|
-| 后端框架 | FastAPI | v0.115.12 | 高性能异步Web框架，提供API路由和自动文档生成 |
-| 编程语言 | Python | 3.13+ | 主要开发语言，支持异步编程 |
-| 数据库 | SQLite | - | 开发环境数据库，轻量级文件数据库 |
-| 生产数据库推荐 | PostgreSQL/MySQL | - | 生产环境推荐使用的关系型数据库 |
-| ORM | SQLModel | v0.0.24 | 基于SQLAlchemy和Pydantic的现代化ORM框架 |
-| 认证方案 | JWT (JSON Web Token) | - | 用户身份认证和授权 |
-| 异步支持 | Python async/await | - | 实现非阻塞I/O操作，提高系统吞吐量 |
-| 邮件服务 | SMTP (aiosmtplib) | - | 异步邮件发送服务 |
-| API文档 | Swagger UI/ReDoc | - | 自动生成交互式API文档 |
-| 依赖管理 | pip + requirements.txt | - | 项目依赖包管理 |
-| 开发工具 | Uvicorn | v0.34.2 | ASGI服务器，用于本地开发和调试 |
-| 配置管理 | python-dotenv | v1.1.0 | 环境变量管理 |
+<div style="overflow-x: auto; margin: 20px 0;">
+  <table style="width: 100%; border-collapse: collapse; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">类别</th>
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">技术/框架</th>
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">版本</th>
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">用途</th>
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">图标</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>后端框架</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">FastAPI</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">v0.115.12</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">高性能异步Web框架，提供API路由和自动文档生成</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">⚡</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>编程语言</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Python</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">3.13+</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">主要开发语言，支持异步编程</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🐍</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>数据库</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">SQLite</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">开发环境数据库，轻量级文件数据库</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🗄️</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>生产数据库推荐</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">PostgreSQL/MySQL</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">生产环境推荐使用的关系型数据库</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🏭</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>ORM</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">SQLModel</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">v0.0.24</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">基于SQLAlchemy和Pydantic的现代化ORM框架</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🔗</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>认证方案</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">JWT (JSON Web Token)</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">用户身份认证和授权</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🔐</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>异步支持</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Python async/await</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">实现非阻塞I/O操作，提高系统吞吐量</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">⚡</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>邮件服务</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">SMTP (aiosmtplib)</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">异步邮件发送服务</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">📧</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>API文档</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Swagger UI/ReDoc</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">自动生成交互式API文档</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">📚</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>依赖管理</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">pip + requirements.txt</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">项目依赖包管理</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">📦</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>开发工具</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">Uvicorn</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">v0.34.2</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">ASGI服务器，用于本地开发和调试</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🚀</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>配置管理</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">python-dotenv</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">v1.1.0</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">环境变量管理</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">⚙️</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ## 4. 项目结构
+
+### 4.1 目录组织
 
 ```
 houduan/
@@ -102,56 +289,126 @@ houduan/
 └── README.md             # 项目主说明文档
 ```
 
-### 模块职责说明
+### 4.2 模块职责说明
 
-- **app/main.py**: 应用入口，负责FastAPI应用初始化、中间件配置、路由注册和服务器启动
-- **app/database/**: 处理数据库连接、会话管理和数据模型定义，提供基础CRUD操作
-- **app/email/**: 提供异步邮件发送、模板渲染和邮箱验证功能
-- **app/middlewares/**: 实现认证、授权和请求验证等横切关注点
-- **app/routers/**: 按功能模块组织API端点，处理HTTP请求和响应
-- **app/utils/**: 提供通用工具函数，如密码处理、日期格式化等
-- **data/**: 存储SQLite数据库文件
-- **docs/**: 包含项目各类文档，帮助开发者和用户理解和使用系统
+<div style="overflow-x: auto; margin: 20px 0;">
+  <table style="width: 100%; border-collapse: collapse; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <thead>
+      <tr style="background-color: #f2f2f2;">
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">模块</th>
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">主要职责</th>
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">文件位置</th>
+        <th style="padding: 12px; text-align: left; border-bottom: 1px solid #ddd;">图标</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>应用程序入口</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">FastAPI应用初始化、中间件配置、路由注册和服务器启动</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">app/main.py</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🚪</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>数据库操作</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">数据库连接、会话管理和数据模型定义，提供基础CRUD操作</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">app/database/</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🗄️</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>邮件服务</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">提供异步邮件发送、模板渲染和邮箱验证功能</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">app/email/</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">📧</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>认证中间件</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">实现认证、授权和请求验证等横切关注点</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">app/middlewares/</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🔐</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>API路由</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">按功能模块组织API端点，处理HTTP请求和响应</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">app/routers/</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🌐</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>工具函数</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">提供通用工具函数，如密码处理、日期格式化等</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">app/utils/</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">🧰</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>数据存储</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">存储SQLite数据库文件</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">data/</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">💾</td>
+      </tr>
+      <tr>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;"><strong>项目文档</strong></td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">包含项目各类文档，帮助开发者和用户理解和使用系统</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">docs/</td>
+        <td style="padding: 12px; border-bottom: 1px solid #ddd;">📚</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 ## 5. 快速开始
 
 ### 5.1 环境准备
 
-1. **安装Python**: 确保安装了Python 3.13或更高版本
-   ```bash
-   # 检查Python版本
-   python --version
-   ```
+<div style="background-color: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+  <h3 style="display: inline; margin-right: 10px;">🚀 开始部署</h3>
+  <p>按照以下步骤快速部署和运行项目：</p>
 
-2. **克隆项目代码**: 
-   ```bash
-   git clone [项目仓库地址]
-   cd houduan
-   ```
+  <div style="margin-top: 15px;">
+    <h4 style="display: inline; margin-right: 10px;">1️⃣ 安装Python</h4>
+    <p>确保安装了Python 3.13或更高版本</p>
+    <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+      # 检查Python版本
+      python --version
+    </pre>
+  </div>
 
-3. **创建虚拟环境** (推荐): 
-   ```bash
-   # Windows系统
-   python -m venv .venv
-   .venv\Scripts\activate
-   
-   # Linux/Mac系统
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
+  <div style="margin-top: 15px;">
+    <h4 style="display: inline; margin-right: 10px;">2️⃣ 克隆项目代码</h4>
+    <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+      git clone [项目仓库地址]
+      cd houduan
+    </pre>
+  </div>
 
-4. **安装依赖包**: 
-   ```bash
-   pip install -r requirements.txt
-   ```
+  <div style="margin-top: 15px;">
+    <h4 style="display: inline; margin-right: 10px;">3️⃣ 创建虚拟环境 (推荐)</h4>
+    <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+      # Windows系统
+      python -m venv .venv
+      .venv\Scripts\activate
+      
+      # Linux/Mac系统
+      python3 -m venv .venv
+      source .venv/bin/activate
+    </pre>
+  </div>
+
+  <div style="margin-top: 15px;">
+    <h4 style="display: inline; margin-right: 10px;">4️⃣ 安装依赖包</h4>
+    <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
+      pip install -r requirements.txt
+    </pre>
+  </div>
+</div>
 
 ### 5.2 环境配置
 
-创建 `.env` 文件，根据需要配置以下环境变量（示例配置）：
+<div style="background-color: #e8f5e9; padding: 20px; border-radius: 10px; margin: 20px 0;">
+  <h3 style="display: inline; margin-right: 10px;">⚙️ 环境配置</h3>
+  <p>创建<code>.env</code>文件，根据需要配置以下环境变量（示例配置）：</p>
 
-```env
+  <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 15px; border-radius: 5px; overflow-x: auto;">
 # JWT 配置
-JWT_SECRET=your_secure_secret_key  # 必须设置，建议使用随机生成的强密钥
+JWT_SECRET=your_secure_secret_key  # 必须设置，建议使用随机生成的强密钥（当前为演示版本）
 JWT_EXPIRE_MINUTES=60              # JWT令牌有效期，单位为分钟
 
 # CORS 配置
@@ -173,30 +430,37 @@ SENDER_EMAIL=your_email@qq.com  # 实际发件人邮箱
 
 # 日志配置
 LOG_LEVEL=INFO  # 日志级别：DEBUG, INFO, WARNING, ERROR, CRITICAL
-```
+  </pre>
 
-> **注意**: 生产环境中，请确保JWT_SECRET、SMTP_PASSWORD等敏感信息妥善保管，不要提交到代码仓库。
+  > ⚠️ <strong>注意</strong>: 生产环境中，请确保JWT_SECRET、SMTP_PASSWORD等敏感信息妥善保管，不要提交到代码仓库。当前实现为演示版本，生产环境需使用完整的安全机制。
+</div>
 
 ### 5.3 启动服务器
 
-**使用启动脚本**: 
-```bash
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin: 20px 0;">
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #fff3e0; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <h4>🚀 使用启动脚本</h4>
+    <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
 # Windows系统
 start_backend.bat
 
 # Linux/Mac系统
 chmod +x start_backend.sh
 ./start_backend.sh
-```
-
-**手动启动**: 
-```bash
+    </pre>
+  </div>
+  <div style="border: 1px solid #ddd; border-radius: 8px; padding: 15px; background-color: #e8f5e9; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+    <h4>🔧 手动启动</h4>
+    <pre style="background-color: #2d2d2d; color: #f8f8f2; padding: 10px; border-radius: 5px; overflow-x: auto;">
 uvicorn app.main:app --reload --port 8000
-```
-
-参数说明:
-- `--reload`: 开发模式下启用自动重载，代码修改后自动重启服务器
-- `--port 8000`: 指定服务器端口为8000
+    </pre>
+    <p style="margin-top: 10px; font-size: 14px;"><strong>参数说明:</strong></p>
+    <ul style="margin-top: 5px; padding-left: 20px; font-size: 14px;">
+      <li><code>--reload</code>: 开发模式下启用自动重载，代码修改后自动重启服务器</li>
+      <li><code>--port 8000</code>: 指定服务器端口为8000</li>
+    </ul>
+  </div>
+</div>
 
 ### 5.4 访问服务
 
@@ -492,34 +756,34 @@ uvicorn app.main:app --reload --port 8000
   - 成功: `200 OK`，返回用户增长、订单量、收入等统计数据
   - 失败: 错误信息（如未授权、无管理员权限等）
 
-## 7. 常见错误与解决方案
+## 7. 常见错误与解决方案 🛠️
 
-### 7.1 认证相关错误
+### 7.1 认证相关错误 🔑
 
 #### 401 Unauthorized - 未授权
-- **错误信息**: `"detail": "当前登录的账户未注册，请前往注册页面注册账户"`
+🔴 **错误信息**: `"detail": "当前登录的账户未注册，请前往注册页面注册账户"`
 - **可能原因**: 用户输入的邮箱或密码错误，或账户不存在
 - **解决方案**: 确认账户是否已注册，并检查凭据是否正确
 
-- **错误信息**: `"detail": "您的邮箱尚未验证，请先完成邮箱验证"`
+🔴 **错误信息**: `"detail": "您的邮箱尚未验证，请先完成邮箱验证"`
 - **可能原因**: 用户已注册但尚未验证邮箱
 - **解决方案**: 检查注册邮箱，点击验证链接或使用验证码完成验证
 
-- **错误信息**: `"detail": "Invalid authentication credentials"`
+🔴 **错误信息**: `"detail": "Invalid authentication credentials"`
 - **可能原因**: JWT令牌无效、过期或未提供
 - **解决方案**: 重新登录获取新的令牌，并确保在请求头中正确包含令牌
 
 #### 403 Forbidden - 权限不足
-- **错误信息**: `"detail": "权限不足，需要ADMIN角色"`
+🚫 **错误信息**: `"detail": "权限不足，需要ADMIN角色"`
 - **可能原因**: 用户尝试访问需要更高权限的资源
 - **解决方案**: 确认用户是否具备所需角色权限，或联系管理员提升权限
 
 #### 422 Unprocessable Content - 请求格式正确但包含语义错误
-- **错误场景**: 常见于表单提交、注册、登录等操作
+⚠️ **错误场景**: 常见于表单提交、注册、登录等操作
 - **可能原因**: 请求参数格式正确，但内容不符合业务规则要求
 - **解决方案**: 仔细检查错误信息中指明的字段，确保符合要求（如邮箱格式、密码复杂度等）
 
-### 7.2 参数验证错误
+### 7.2 参数验证错误 📋
 
 #### 400 Bad Request - 请求错误
 - **密码相关错误**: 
@@ -541,22 +805,22 @@ uvicorn app.main:app --reload --port 8000
   - `"detail": "订单状态不允许此操作"`
   - **解决方案**: 根据具体错误信息调整操作或联系客服
 
-### 7.3 服务器错误
+### 7.3 服务器错误 ⚠️
 
 #### 500 Internal Server Error - 服务器内部错误
-- **错误信息**: `"detail": "服务器内部错误，请稍后重试"` 或其他具体错误信息
+🔧 **错误信息**: `"detail": "服务器内部错误，请稍后重试"` 或其他具体错误信息
 - **可能原因**: 服务器处理过程中出现未预期的异常
 - **解决方案**: 
   1. 检查请求参数是否正确
   2. 稍后重试
   3. 如果问题持续存在，联系管理员并提供错误发生的时间和操作步骤
 
-## 8. 数据模型设计
+## 8. 数据模型设计 📊
 
-### 8.1 核心数据模型
+### 8.1 核心数据模型 🏗️
 
 #### 平台账户 (PlatformAccount)
-平台用户的基本信息和认证数据，是系统的核心实体之一。
+👤 **平台用户的基本信息和认证数据，是系统的核心实体之一。**
 
 | 字段名 | 类型 | 描述 | 约束 |
 |-------|------|------|------|
@@ -576,7 +840,7 @@ uvicorn app.main:app --reload --port 8000
 - 一对多：PlatformAccount -> WorkerApplication (一个用户可以提交一个打手申请)
 
 #### 游戏账户 (GameAccount)
-用户在各游戏平台的账户信息，用于订单服务。
+🎮 **用户在各游戏平台的账户信息，用于订单服务。**
 
 | 字段名 | 类型 | 描述 | 约束 |
 |-------|------|------|------|
@@ -594,7 +858,7 @@ uvicorn app.main:app --reload --port 8000
 - 一对多：GameAccount -> Order
 
 #### 订单 (Order)
-游戏服务订单信息，记录服务需求、状态和交易详情。
+📝 **游戏服务订单信息，记录服务需求、状态和交易详情。**
 
 | 字段名 | 类型 | 描述 | 约束 |
 |-------|------|------|------|
@@ -626,7 +890,7 @@ uvicorn app.main:app --reload --port 8000
 - 一对多：Order -> OrderLog
 
 #### 打手申请 (WorkerApplication)
-用户申请成为打手的信息和审核状态。
+👨‍💻 **用户申请成为打手的信息和审核状态。**
 
 | 字段名 | 类型 | 描述 | 约束 |
 |-------|------|------|------|
@@ -642,14 +906,16 @@ uvicorn app.main:app --reload --port 8000
 **关系**: 
 - 一对一：WorkerApplication -> PlatformAccount
 
-### 8.2 枚举类型
+### 8.2 枚举类型 🔢
 
 #### UserRole (用户角色)
+👥 **用户角色定义了系统中不同用户的权限和功能范围**
 - `USER`: 普通用户，可下单、绑定游戏账户
 - `WORKER`: 打手用户，可接单、提供游戏服务
 - `ADMIN`: 管理员用户，可管理用户、订单和系统配置
 
 #### OrderStatus (订单状态)
+📈 **订单状态反映了服务流程中的各个阶段**
 - `PENDING_PAYMENT`: 待支付
 - `PAID`: 已支付
 - `PENDING`: 待接单
@@ -664,24 +930,27 @@ uvicorn app.main:app --reload --port 8000
 - `REJECTED`: 已拒绝
 
 #### OrderType (订单类型)
+🎯 **订单类型定义了用户需求的服务种类**
 - `LEVEL_UP`: 代练升级
 - `ITEM_COLLECT`: 物品收集
 - `ACHIEVEMENT`: 成就解锁
 - `OTHER`: 其他类型
 
 #### DeviceType (设备类型)
+💻 **设备类型标识了游戏运行的平台**
 - `PC`: 电脑端
 - `MOBILE`: 移动端
 
 #### PlatformType (游戏平台类型)
+🎮 **游戏平台类型标识了游戏账户所属的平台**
 - `STEAM`: Steam平台
 - `QQ`: QQ游戏平台
 - `WECHAT`: 微信游戏平台
 - `OTHER`: 其他游戏平台
 
-## 9. 开发指南
+## 9. 开发指南 💻
 
-### 9.1 代码规范
+### 9.1 代码规范 📝
 - **遵循PEP 8**: 所有Python代码应遵循PEP 8代码风格指南
 - **类型注解**: 所有函数和方法都应使用Python类型注解，提高代码可读性和IDE支持
 - **文档字符串**: 所有公共函数、类和模块都应包含清晰的文档字符串，描述其功能、参数和返回值
@@ -692,7 +961,7 @@ uvicorn app.main:app --reload --port 8000
 - **错误处理**: 明确处理预期的异常情况，提供有意义的错误信息
 - **日志记录**: 在关键操作点添加适当的日志记录，便于调试和监控
 
-### 9.2 开发工作流
+### 9.2 开发工作流 🔄
 
 1. **环境准备**: 
    - 克隆代码仓库
@@ -717,7 +986,7 @@ uvicorn app.main:app --reload --port 8000
    - 编写清晰的提交信息
    - 推送到远程仓库
 
-### 9.3 添加新功能
+### 9.3 添加新功能 🆕
 
 1. **需求分析**: 明确新功能的需求和范围
 
@@ -738,7 +1007,7 @@ uvicorn app.main:app --reload --port 8000
    - 使用API文档进行手动测试
    - 检查日志和错误处理情况
 
-### 9.4 数据库迁移
+### 9.4 数据库迁移 🗄️
 
 在开发过程中，如需要修改数据库模型结构，可以按照以下步骤进行：
 
@@ -747,9 +1016,9 @@ uvicorn app.main:app --reload --port 8000
 3. **应用迁移**: 执行迁移脚本更新数据库结构
 4. **测试验证**: 确保迁移后的数据库结构与应用程序兼容
 
-## 10. 部署指南
+## 10. 部署指南 🚀
 
-### 10.1 环境要求
+### 10.1 环境要求 📋
 
 - **操作系统**: Linux/Unix (推荐) 或 Windows
 - **Python版本**: 3.13+ 
@@ -760,7 +1029,7 @@ uvicorn app.main:app --reload --port 8000
 - **反向代理**: Nginx (推荐)
 - **SSL证书**: 用于HTTPS配置
 
-### 10.2 生产环境配置
+### 10.2 生产环境配置 🔧
 
 1. **数据库配置**: 
    - 切换到PostgreSQL或MySQL等生产级数据库
@@ -784,7 +1053,7 @@ uvicorn app.main:app --reload --port 8000
    - 考虑使用缓存机制（如Redis）减轻数据库负载
    - 配置静态文件服务和响应压缩
 
-### 10.3 Docker部署
+### 10.3 Docker部署 🐳
 
 推荐使用Docker进行容器化部署，简化环境配置和部署流程。
 
@@ -814,4 +1083,4 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 8000
 
 # 启动命令
-CMD [
+CMD ["gunicorn", "app.main:app", "--workers", "4", "--worker-class", "uvicorn.workers.UvicornWorker", "--bind", "0.0.0.0:8000"]

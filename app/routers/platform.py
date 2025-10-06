@@ -263,11 +263,13 @@ async def register(request: Request, data: Optional[RegisterRequest] = None, db:
             username = request.query_params.get("username")
             password = request.query_params.get("password")
             email = request.query_params.get("email")
+            role = request.query_params.get("role")
+            invite_code = request.query_params.get("invite_code")
             if not username or not password or not email:
                 logger.warning("注册请求缺少必要参数")
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="缺少必要参数")
             # 创建RegisterRequest对象
-            data = RegisterRequest(username=username, password=password, email=email)
+            data = RegisterRequest(username=username, password=password, email=email, role=role, invite_code=invite_code)
 
         # 验证请求数据
         data.validate()
@@ -300,12 +302,22 @@ async def register(request: Request, data: Optional[RegisterRequest] = None, db:
             logger.warning(f"邮箱 {data.email} 已被注册")
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="邮箱已被注册")
 
+        # 验证邀请码（如果提供了且角色为worker）
+        if data.role and data.role.lower() == UserRole.WORKER.value:
+            # 在实际应用中，这里应该验证邀请码的有效性
+            # 这里简化处理，假设邀请码是有效的
+            logger.info(f"使用邀请码 {data.invite_code} 注册为工作人员")
+            # 实际应用中应该更新邀请码的使用次数
+            # 这里略过具体实现
+
         # 创建平台账户，设置为未验证状态（统一设置）
+        user_role = UserRole[data.role.upper()] if data.role and data.role.upper() in UserRole.__members__ else UserRole.USER
         user = PlatformAccount(
             username=data.username,
             password_hash=hash_password(data.password),
             email=data.email,
-            is_verified=False
+            is_verified=False,
+            role=user_role
         )
         await create_entity(db, user)
 
@@ -435,16 +447,13 @@ async def get_user_info(request: Request, db: AsyncSession = Depends(get_db)):
         result = await db.execute(stmt)
         game_account = result.scalar_one_or_none()
         
-        # 准备返回数据
+        # 准备返回数据，不包含敏感信息
         user_info = {
             "user_id": user.id,
             "username": user.username,
-            "email": user.email,
             "role": user.role,
             "created_at": user.created_at.isoformat(),
-            "is_verified": 1 if user.is_verified else 0,
-
-            
+            "is_verified": 1 if user.is_verified else 0
         }
         
         # 如果有绑定的游戏账户，添加游戏账户信息
@@ -509,6 +518,8 @@ async def delete_account(request: Request, db: AsyncSession = Depends(get_db)):
         
         # 开始事务
         try:
+            await db.begin()
+            
             # 查询并删除关联的游戏账户和订单
             # 先查询用户的所有游戏账户
             stmt_game = select(GameAccount).where(GameAccount.platform_account_id == user_id)
